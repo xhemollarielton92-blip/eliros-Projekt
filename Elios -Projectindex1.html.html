@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<title>Foto e Elios Xhemollarit</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(to right, #74ebd5, #ACB6E5);
+  margin: 0;
+  padding: 0;
+  color: #222;
+}
+
+header {
+  background-color: #ffffffcc;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  position: relative; /* për pershkrimin absolute */
+}
+
+/* Emri i Elios klikues */
+h1 {
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background-color: #4CAF50;
+  margin-bottom: 10px;
+}
+
+/* Kontaineri i butonave horizontal */
+.lendet {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Butonat horizontal */
+.lendet button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 30px;
+  background-color: #4CAF50;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.lendet button:hover {
+  background-color: #45a049;
+  transform: scale(1.05);
+}
+
+/* Kutia ku shfaqet nota */
+.nota-box {
+  font-size: 24px;
+  font-weight: bold;
+  min-height: 30px;
+  margin-top: 10px;
+}
+
+/* Pershkrimi i Elios-it absolute, ne te djathte te butonave */
+.personal-info {
+  display: none;
+  position: absolute;
+  top: 50px;  
+  left: 50%;  
+  transform: translateX(240px); /* më djathtas */
+  background-color: rgba(255,255,255,0.95);
+  padding: 15px 20px;
+  border-radius: 12px;
+  max-width: 300px;
+  text-align: left;
+  font-size: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+/* Overlay mbi foto */
+.overlay-text {
+  background-color: rgba(0,0,0,0.5);
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 15px;
+  margin: 20px auto;
+  font-size: 22px;
+  color: white;
+}
+
+/* Fotografia e zvogeluar 50% */
+.image-container {
+  margin-top: 30px;
+}
+
+.profile-photo {
+  width: 400px; /* 50% e madhësisë origjinale */
+  max-width: 90%;
+  border-radius: 20px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+</style>
+
+<script>
+function shfaqNoten(lenda) {
+  const notaEl = document.getElementById("nota");
+  notaEl.innerHTML = "Nota në " + lenda + " është: <strong>5 ⭐</strong>";
+
+  let koha = 1000;
+  if (lenda === 'Matematikë') koha = 3000;
+
+  setTimeout(() => {
+    notaEl.innerHTML = "";
+  }, koha);
+}
+
+function shfaqTeDhenat() {
+  const info = document.getElementById("personal-info");
+  if (info.style.display === "none" || info.style.display === "") {
+    info.style.display = "block";
+  } else {
+    info.style.display = "none";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<header>
+  <h1 onclick="shfaqTeDhenat()">Elios Xhemollari</h1>
+  
+  <div class="lendet">
+      <button onclick="shfaqNoten('Matematikë')">Matematikë</button>
+      <button onclick="shfaqNoten('TIK')">TIK</button>
+      <button onclick="shfaqNoten('Anglisht')">Anglisht</button>
+      <button onclick="shfaqNoten('Dituri Natyre')">Dituri Natyre</button>
+  </div>
+
+  <!-- Pershkrimi shfaqet absolute, ne te djathte te butonave -->
+  <div id="personal-info" class="personal-info">
+      Elios Xhemollari është në klasë të parë. Ka lindur në 19 gusht 2019 në Pogradec.<br>
+      Eshte djali i Eltonit dhe i Irindes. Motra e tij e ka emrin Noelia Xhemollari.
+  </div>
+
+  <p id="nota" class="nota-box"></p>
+</header>
+
+<div class="overlay-text">
+  Elios Xhemollari është në klasë të parë. Ka lindur më 19/08/2019
+</div>
+
+<div class="image-container">
+  <img src="https://i.postimg.cc/cLvpT1D2/470144514-1117865720345555-7286103005388495337-n.jpg"
+       alt="Foto e Elios"
+       class="profile-photo">
+</div>
+
+</body>
+</html>
